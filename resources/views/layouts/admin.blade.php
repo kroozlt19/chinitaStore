@@ -18,6 +18,16 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Administración') · {{ $siteSettings['site_name'] }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        :root {
+            --brand: {{ $siteSettings['theme_primary'] ?? '#c2185b' }};
+            --brand-dark: {{ $siteSettings['theme_primary_dark'] ?? '#8e1244' }};
+            --brand-soft: {{ $siteSettings['theme_secondary'] ?? '#fce4ec' }};
+            --accent: {{ $siteSettings['theme_accent'] ?? '#b08968' }};
+            --font-heading: '{{ $siteSettings['theme_heading_font'] ?? 'Playfair Display' }}', Georgia, serif;
+            --font-body: '{{ $siteSettings['theme_body_font'] ?? 'Inter' }}', system-ui, sans-serif;
+        }
+    </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased" x-data="{ sidebar: false }">
     <div class="min-h-screen lg:flex">
@@ -119,7 +129,7 @@
     @if (session('success') || session('error'))
         <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 5000)" x-show="show" x-transition
              class="fixed bottom-5 right-5 z-50 max-w-sm">
-            <div class="flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-xl {{ session('error') ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800' }}">
+            <div class="flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-xl {{ session('error') ? 'border-red-200 bg-red-50 text-red-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800' }}">
                 <span class="text-lg leading-none">{{ session('error') ? '!' : '✓' }}</span>
                 <p class="text-sm">{{ session('error') ?? session('success') }}</p>
                 <button @click="show = false" class="ml-2 text-xs opacity-60 hover:opacity-100">✕</button>

@@ -50,6 +50,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (! $this->user()?->is_active) {
+            Auth::logout();
+
+            throw ValidationException::withMessages([
+                'email' => 'Tu cuenta está desactivada. Contáctanos para ayudarte.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

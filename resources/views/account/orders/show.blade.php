@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', 'Pedido '.$order->order_number.' · '.$siteSettings['site_name'])
+@section('title', 'Pedido '.$order->order_number.' Â· '.$siteSettings['site_name'])
 
 @section('content')
     @php
@@ -14,7 +14,7 @@
             <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.25em] text-rose-500">Mi cuenta</p>
                 <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Pedido {{ $order->order_number }}</h1>
-                <p class="mt-1 text-sm text-slate-500">Realizado el {{ $order->created_at->translatedFormat('d \d\e F \d\e Y · H:i') }}</p>
+                <p class="mt-1 text-sm text-slate-500">Realizado el {{ $order->created_at->translatedFormat('d \d\e F \d\e Y Â· H:i') }}</p>
             </div>
             <div class="flex items-center gap-3">
                 <span class="badge {{ $order->status_color }}">{{ $order->status_label }}</span>
@@ -42,17 +42,17 @@
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <p class="line-clamp-1 text-sm font-medium text-slate-900">{{ $item->product_name }}</p>
-                                    <p class="text-xs text-slate-400">{{ $item->quantity }} x S/ {{ number_format($item->unit_price, 2) }}</p>
+                                    <p class="text-xs text-slate-400">{{ $item->quantity }} x {{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($item->unit_price, 2) }}</p>
                                 </div>
-                                <p class="text-sm font-semibold text-slate-700">S/ {{ number_format($item->line_total, 2) }}</p>
+                                <p class="text-sm font-semibold text-slate-700">{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($item->line_total, 2) }}</p>
                             </div>
                         @endforeach
                     </div>
 
                     <dl class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm">
-                        <div class="flex justify-between text-slate-600"><dt>Subtotal</dt><dd>S/ {{ number_format($order->subtotal, 2) }}</dd></div>
-                        <div class="flex justify-between text-slate-600"><dt>Envío</dt><dd>{{ $order->shipping_cost == 0 ? 'Gratis' : 'S/ '.number_format($order->shipping_cost, 2) }}</dd></div>
-                        <div class="flex justify-between border-t border-slate-100 pt-2 text-base font-semibold text-slate-900"><dt>Total</dt><dd>S/ {{ number_format($order->total, 2) }}</dd></div>
+                        <div class="flex justify-between text-slate-600"><dt>Subtotal</dt><dd>{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($order->subtotal, 2) }}</dd></div>
+                        <div class="flex justify-between text-slate-600"><dt>EnvÃ­o</dt><dd>{{ $order->shipping_cost == 0 ? 'Gratis' : 'S/ '.number_format($order->shipping_cost, 2) }}</dd></div>
+                        <div class="flex justify-between border-t border-slate-100 pt-2 text-base font-semibold text-slate-900"><dt>Total</dt><dd>{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($order->total, 2) }}</dd></div>
                     </dl>
 
                     @if ($order->status === 'pending')
@@ -73,7 +73,7 @@
                                 <div class="flex items-start gap-3">
                                     <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold {{ $currentStep >= $index ? 'text-white' : 'bg-slate-100 text-slate-400' }}"
                                           style="{{ $currentStep >= $index ? 'background-color: var(--brand)' : '' }}">
-                                        {{ $currentStep > $index ? '✓' : $index + 1 }}
+                                        {{ $currentStep > $index ? 'âœ“' : $index + 1 }}
                                     </span>
                                     <div>
                                         <p class="text-sm font-medium {{ $currentStep >= $index ? 'text-slate-900' : 'text-slate-400' }}">{{ $statuses[$step] }}</p>
@@ -92,7 +92,7 @@
                                         <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
                                         <div>
                                             <p class="font-medium text-slate-700">{{ $history->status_label }}</p>
-                                            <p class="text-slate-400">{{ $history->created_at->translatedFormat('d M Y · H:i') }}</p>
+                                            <p class="text-slate-400">{{ $history->created_at->translatedFormat('d M Y Â· H:i') }}</p>
                                             @if ($history->note)
                                                 <p class="mt-0.5 text-slate-500">{{ $history->note }}</p>
                                             @endif
@@ -107,7 +107,7 @@
 
             <div class="space-y-6">
                 <div class="card p-6">
-                    <h2 class="text-sm font-semibold text-slate-900">Datos de envío</h2>
+                    <h2 class="text-sm font-semibold text-slate-900">Datos de envÃ­o</h2>
                     <p class="mt-3 text-sm font-medium text-slate-800">{{ $order->customer_name }}</p>
                     <p class="mt-1 text-sm text-slate-500">{{ $order->shipping_address }}</p>
                     <p class="text-sm text-slate-500">{{ $order->shipping_city }}</p>
@@ -120,10 +120,10 @@
 
                 <div class="card p-6">
                     <h2 class="text-sm font-semibold text-slate-900">Pago</h2>
-                    <p class="mt-2 text-sm text-slate-500">Método: Pago simulado (demo)</p>
+                    <p class="mt-2 text-sm text-slate-500">MÃ©todo: Pago simulado (demo)</p>
                     <p class="text-sm text-slate-500">Estado: {{ $order->status_label }}</p>
                     @if ($order->paid_at)
-                        <p class="mt-1 text-xs text-slate-400">Pagado el {{ $order->paid_at->translatedFormat('d M Y · H:i') }}</p>
+                        <p class="mt-1 text-xs text-slate-400">Pagado el {{ $order->paid_at->translatedFormat('d M Y Â· H:i') }}</p>
                     @endif
                 </div>
             </div>

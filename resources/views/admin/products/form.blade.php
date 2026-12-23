@@ -6,7 +6,7 @@
 
 @section('content')
     @if ($errors->any())
-        <div class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div class="mb-5 rounded-2xl border border-[color-mix(in_srgb,var(--brand)_25%,white)] bg-brand-soft px-4 py-3 text-sm text-brand-dark">
             <ul class="list-inside list-disc space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -105,7 +105,7 @@
                             <label class="group relative block overflow-hidden rounded-xl border border-slate-200">
                                 <img src="{{ $image->url }}" alt="{{ $image->alt }}" class="aspect-square w-full object-cover">
                                 @if ($image->is_primary)
-                                    <span class="absolute left-2 top-2 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-semibold text-white">Principal</span>
+                                    <span class="absolute left-2 top-2 rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold text-white">Principal</span>
                                 @endif
                                 <span class="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-slate-900/70 py-1.5 text-[10px] font-medium text-white">
                                     <input type="checkbox" name="delete_images[]" value="{{ $image->id }}" class="h-3 w-3 rounded border-white/40 bg-transparent">
@@ -123,11 +123,11 @@
                 <h2 class="text-lg font-semibold text-slate-900">Visibilidad</h2>
                 <div class="mt-4 space-y-3">
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-                        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->exists ? $product->is_active : true)) class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->exists ? $product->is_active : true)) class="rounded border-slate-300 text-brand focus:ring-[var(--brand)]">
                         Producto activo en la tienda
                     </label>
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-                        <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $product->is_featured)) class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                        <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $product->is_featured)) class="rounded border-slate-300 text-brand focus:ring-[var(--brand)]">
                         Mostrar en destacados
                     </label>
                 </div>

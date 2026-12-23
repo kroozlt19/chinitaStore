@@ -81,7 +81,7 @@
                             <a href="{{ route('account.index') }}" class="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">Mi cuenta</a>
                             <a href="{{ route('account.orders.index') }}" class="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">Mis pedidos</a>
                             @if (auth()->user()->isAdmin())
-                                <a href="{{ route('admin.dashboard') }}" class="block rounded-xl px-3 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50">Panel de administración</a>
+                                <a href="{{ route('admin.dashboard') }}" class="block rounded-xl px-3 py-2 text-sm font-medium text-brand hover:bg-brand-soft">Panel de administración</a>
                             @endif
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -200,7 +200,7 @@
     @if (session('success') || session('error'))
         <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 5000)" x-show="show" x-transition
              class="fixed bottom-5 right-5 z-50 max-w-sm">
-            <div class="flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-xl {{ session('error') ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800' }}">
+            <div class="flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-xl {{ session('error') ? 'border-red-200 bg-red-50 text-red-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800' }}">
                 <span class="text-lg leading-none">{{ session('error') ? '!' : '✓' }}</span>
                 <p class="text-sm">{{ session('error') ?? session('success') }}</p>
                 <button @click="show = false" class="ml-2 text-xs opacity-60 hover:opacity-100">✕</button>

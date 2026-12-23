@@ -5,7 +5,7 @@
     <p class="mt-1 text-sm text-slate-500">Únete y disfruta de una experiencia de belleza a tu medida.</p>
 
     @if ($errors->any())
-        <div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             <ul class="list-inside list-disc space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -42,6 +42,6 @@
 
     <p class="mt-6 text-center text-sm text-slate-500">
         ¿Ya tienes cuenta?
-        <a href="{{ route('login') }}" class="font-semibold text-rose-600 hover:text-rose-700">Iniciar sesión</a>
+        <a href="{{ route('login') }}" class="font-semibold text-brand hover:text-brand-dark">Iniciar sesión</a>
     </p>
 </x-guest-layout>

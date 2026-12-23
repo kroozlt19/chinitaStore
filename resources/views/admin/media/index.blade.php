@@ -6,7 +6,7 @@
 
 @section('content')
     @if ($errors->any())
-        <div class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div class="mb-5 rounded-2xl border border-[color-mix(in_srgb,var(--brand)_25%,white)] bg-brand-soft px-4 py-3 text-sm text-brand-dark">
             <ul class="list-inside list-disc space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -43,7 +43,7 @@
                               class="absolute right-2 top-2 opacity-0 transition group-hover:opacity-100">
                             @csrf
                             @method('DELETE')
-                            <button class="grid h-8 w-8 place-items-center rounded-full bg-rose-600 text-white shadow hover:bg-rose-700" aria-label="Eliminar">✕</button>
+                            <button class="grid h-8 w-8 place-items-center rounded-full bg-brand text-white shadow hover:brightness-110" aria-label="Eliminar">✕</button>
                         </form>
                     </div>
                     <div class="p-3">

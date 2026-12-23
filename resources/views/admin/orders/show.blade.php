@@ -2,11 +2,11 @@
 
 @section('title', 'Pedido '.$order->order_number)
 @section('heading', 'Pedido '.$order->order_number)
-@section('subheading', $order->created_at->translatedFormat('d \d\e F \d\e Y · H:i'))
+@section('subheading', $order->created_at->translatedFormat('d \d\e F \d\e Y Â· H:i'))
 
 @section('content')
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <a href="{{ route('admin.orders.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-900">← Volver a pedidos</a>
+        <a href="{{ route('admin.orders.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-900">â† Volver a pedidos</a>
         <span class="badge {{ $order->status_color }}">{{ $order->status_label }}</span>
     </div>
 
@@ -26,20 +26,20 @@
                             </div>
                             <div class="min-w-0 flex-1">
                                 <p class="text-sm font-medium text-slate-900">{{ $item->product_name }}</p>
-                                <p class="text-xs text-slate-400">{{ $item->quantity }} x S/ {{ number_format($item->unit_price, 2) }}</p>
+                                <p class="text-xs text-slate-400">{{ $item->quantity }} x {{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($item->unit_price, 2) }}</p>
                             </div>
-                            <p class="text-sm font-semibold text-slate-700">S/ {{ number_format($item->line_total, 2) }}</p>
+                            <p class="text-sm font-semibold text-slate-700">{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($item->line_total, 2) }}</p>
                         </div>
                     @endforeach
                 </div>
 
                 <dl class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm">
-                    <div class="flex justify-between text-slate-600"><dt>Subtotal</dt><dd>S/ {{ number_format($order->subtotal, 2) }}</dd></div>
-                    <div class="flex justify-between text-slate-600"><dt>Envío</dt><dd>{{ $order->shipping_cost == 0 ? 'Gratis' : 'S/ '.number_format($order->shipping_cost, 2) }}</dd></div>
+                    <div class="flex justify-between text-slate-600"><dt>Subtotal</dt><dd>{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($order->subtotal, 2) }}</dd></div>
+                    <div class="flex justify-between text-slate-600"><dt>EnvÃ­o</dt><dd>{{ $order->shipping_cost == 0 ? 'Gratis' : 'S/ '.number_format($order->shipping_cost, 2) }}</dd></div>
                     @if ($order->discount > 0)
-                        <div class="flex justify-between text-emerald-600"><dt>Descuento</dt><dd>- S/ {{ number_format($order->discount, 2) }}</dd></div>
+                        <div class="flex justify-between text-emerald-600"><dt>Descuento</dt><dd>- {{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($order->discount, 2) }}</dd></div>
                     @endif
-                    <div class="flex justify-between border-t border-slate-100 pt-2 text-base font-semibold text-slate-900"><dt>Total</dt><dd>S/ {{ number_format($order->total, 2) }}</dd></div>
+                    <div class="flex justify-between border-t border-slate-100 pt-2 text-base font-semibold text-slate-900"><dt>Total</dt><dd>{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($order->total, 2) }}</dd></div>
                 </dl>
             </div>
 
@@ -76,9 +76,9 @@
                             <div>
                                 <p class="text-sm font-medium text-slate-800">{{ $history->status_label }}</p>
                                 <p class="text-xs text-slate-400">
-                                    {{ $history->created_at->translatedFormat('d M Y · H:i') }}
+                                    {{ $history->created_at->translatedFormat('d M Y Â· H:i') }}
                                     @if ($history->changedBy)
-                                        · {{ $history->changedBy->name }}
+                                        Â· {{ $history->changedBy->name }}
                                     @endif
                                 </p>
                                 @if ($history->note)
@@ -100,12 +100,12 @@
                 <p class="text-sm text-slate-500">{{ $order->customer_email }}</p>
                 <p class="text-sm text-slate-500">{{ $order->customer_phone }}</p>
                 @if ($order->user)
-                    <a href="{{ route('admin.customers.show', $order->user) }}" class="mt-3 inline-block text-xs font-semibold text-rose-600 hover:text-rose-700">Ver perfil del cliente →</a>
+                    <a href="{{ route('admin.customers.show', $order->user) }}" class="mt-3 inline-block text-xs font-semibold text-brand hover:text-brand-dark">Ver perfil del cliente â†’</a>
                 @endif
             </div>
 
             <div class="card p-6">
-                <h2 class="text-sm font-semibold text-slate-900">Envío</h2>
+                <h2 class="text-sm font-semibold text-slate-900">EnvÃ­o</h2>
                 <p class="mt-3 text-sm text-slate-600">{{ $order->shipping_address }}</p>
                 <p class="text-sm text-slate-600">{{ $order->shipping_city }}</p>
                 @if ($order->shipping_reference)
@@ -118,18 +118,18 @@
 
             <div class="card p-6">
                 <h2 class="text-sm font-semibold text-slate-900">Pago</h2>
-                <p class="mt-2 text-sm text-slate-500">Método: {{ $order->payment_method ?: 'Pago simulado' }}</p>
+                <p class="mt-2 text-sm text-slate-500">MÃ©todo: {{ $order->payment_method ?: 'Pago simulado' }}</p>
                 @if ($order->paid_at)
-                    <p class="mt-1 text-xs text-slate-400">Pagado el {{ $order->paid_at->translatedFormat('d M Y · H:i') }}</p>
+                    <p class="mt-1 text-xs text-slate-400">Pagado el {{ $order->paid_at->translatedFormat('d M Y Â· H:i') }}</p>
                 @endif
                 @if ($order->shipped_at)
-                    <p class="mt-1 text-xs text-slate-400">Enviado el {{ $order->shipped_at->translatedFormat('d M Y · H:i') }}</p>
+                    <p class="mt-1 text-xs text-slate-400">Enviado el {{ $order->shipped_at->translatedFormat('d M Y Â· H:i') }}</p>
                 @endif
                 @if ($order->delivered_at)
-                    <p class="mt-1 text-xs text-slate-400">Entregado el {{ $order->delivered_at->translatedFormat('d M Y · H:i') }}</p>
+                    <p class="mt-1 text-xs text-slate-400">Entregado el {{ $order->delivered_at->translatedFormat('d M Y Â· H:i') }}</p>
                 @endif
                 @if ($order->cancelled_at)
-                    <p class="mt-1 text-xs text-rose-500">Cancelado el {{ $order->cancelled_at->translatedFormat('d M Y · H:i') }}</p>
+                    <p class="mt-1 text-xs text-rose-500">Cancelado el {{ $order->cancelled_at->translatedFormat('d M Y Â· H:i') }}</p>
                 @endif
             </div>
         </div>

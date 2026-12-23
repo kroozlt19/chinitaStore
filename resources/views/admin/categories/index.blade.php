@@ -59,7 +59,7 @@
                                         <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" onsubmit="return confirm('¿Eliminar esta categoría? Los productos quedarán sin categoría.')">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50">Eliminar</button>
+                                            <button class="rounded-lg border border-[color-mix(in_srgb,var(--brand)_25%,white)] px-3 py-1.5 text-xs font-medium text-brand hover:bg-brand-soft">Eliminar</button>
                                         </form>
                                     </div>
                                 </td>

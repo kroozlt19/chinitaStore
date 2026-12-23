@@ -6,13 +6,13 @@
             <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
         @else
-            <div class="grid h-full place-items-center bg-gradient-to-br from-rose-100 to-rose-300 text-4xl font-semibold text-white">
+            <div class="grid h-full place-items-center bg-gradient-to-br from-[var(--brand-soft)] to-[color-mix(in_srgb,var(--brand)_45%,white)] text-4xl font-semibold text-white">
                 {{ mb_substr($product->name, 0, 1) }}
             </div>
         @endif
 
         @if ($product->has_discount)
-            <span class="badge absolute left-3 top-3 bg-rose-600 text-white">-{{ $product->discount_percentage }}%</span>
+            <span class="badge absolute left-3 top-3 bg-brand text-white">-{{ $product->discount_percentage }}%</span>
         @endif
 
         @if (! $product->in_stock)
@@ -24,13 +24,13 @@
 
     <div class="flex flex-1 flex-col gap-1 p-4">
         <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">{{ $product->category?->name ?? 'Belleza' }}</p>
-        <a href="{{ route('products.show', $product) }}" class="line-clamp-2 text-sm font-medium text-slate-900 transition hover:text-rose-700">
+        <a href="{{ route('products.show', $product) }}" class="line-clamp-2 text-sm font-medium text-slate-900 transition hover:text-brand">
             {{ $product->name }}
         </a>
         <div class="flex items-baseline gap-2 pt-1">
-            <span class="text-lg font-semibold" style="color: var(--brand)">S/ {{ number_format($product->effective_price, 2) }}</span>
+            <span class="text-lg font-semibold" style="color: var(--brand)">{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($product->effective_price, 2) }}</span>
             @if ($product->has_discount)
-                <span class="text-xs text-slate-400 line-through">S/ {{ number_format($product->price, 2) }}</span>
+                <span class="text-xs text-slate-400 line-through">{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($product->price, 2) }}</span>
             @endif
         </div>
     </div>

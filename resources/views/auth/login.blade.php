@@ -7,7 +7,7 @@
     <x-auth-session-status class="mt-4 rounded-xl bg-emerald-50 px-4 py-2 text-sm text-emerald-700" :status="session('status')" />
 
     @if ($errors->any())
-        <div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {{ $errors->first() }}
         </div>
     @endif
@@ -27,7 +27,7 @@
 
         <div class="flex items-center justify-between">
             <label for="remember_me" class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-                <input id="remember_me" type="checkbox" name="remember" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                <input id="remember_me" type="checkbox" name="remember" class="rounded border-slate-300 text-brand focus:ring-[var(--brand)]">
                 Recordarme
             </label>
 
@@ -43,7 +43,7 @@
 
     <p class="mt-6 text-center text-sm text-slate-500">
         ¿No tienes cuenta?
-        <a href="{{ route('register') }}" class="font-semibold text-rose-600 hover:text-rose-700">Crear una cuenta</a>
+        <a href="{{ route('register') }}" class="font-semibold text-brand hover:text-brand-dark">Crear una cuenta</a>
     </p>
 
     <div class="mt-8 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-500">

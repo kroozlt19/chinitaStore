@@ -9,7 +9,7 @@
     <x-auth-session-status class="mt-4 rounded-xl bg-emerald-50 px-4 py-2 text-sm text-emerald-700" :status="session('status')" />
 
     @if ($errors->any())
-        <div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {{ $errors->first() }}
         </div>
     @endif
@@ -26,6 +26,6 @@
     </form>
 
     <p class="mt-6 text-center text-sm text-slate-500">
-        <a href="{{ route('login') }}" class="font-semibold text-rose-600 hover:text-rose-700">Volver a iniciar sesión</a>
+        <a href="{{ route('login') }}" class="font-semibold text-brand hover:text-brand-dark">Volver a iniciar sesión</a>
     </p>
 </x-guest-layout>

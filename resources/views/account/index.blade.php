@@ -1,12 +1,12 @@
 @extends('layouts.store')
 
-@section('title', 'Mi cuenta · '.$siteSettings['site_name'])
+@section('title', 'Mi cuenta Â· '.$siteSettings['site_name'])
 
 @section('content')
     <div class="container-store py-10">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.25em] text-rose-500">Mi cuenta</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.25em] text-brand">Mi cuenta</p>
                 <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Hola, {{ $user->name }}</h1>
                 <p class="mt-1 text-sm text-slate-500">Gestiona tus pedidos, direcciones y datos personales.</p>
             </div>
@@ -40,13 +40,13 @@
             <div class="card overflow-hidden">
                 <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
                     <h2 class="text-lg font-semibold text-slate-900">Pedidos recientes</h2>
-                    <a href="{{ route('account.orders.index') }}" class="text-xs font-medium text-slate-500 hover:text-slate-900">Ver todos →</a>
+                    <a href="{{ route('account.orders.index') }}" class="text-xs font-medium text-slate-500 hover:text-slate-900">Ver todos â†’</a>
                 </div>
 
                 @if ($recentOrders->isEmpty())
                     <div class="px-6 py-14 text-center">
-                        <p class="text-3xl">🛍️</p>
-                        <p class="mt-3 text-sm font-medium text-slate-700">Aún no tienes pedidos</p>
+                        <p class="text-3xl">ðŸ›ï¸</p>
+                        <p class="mt-3 text-sm font-medium text-slate-700">AÃºn no tienes pedidos</p>
                         <a href="{{ route('products.index') }}" class="btn-primary mt-5 !py-2.5 text-xs">Descubrir productos</a>
                     </div>
                 @else
@@ -59,7 +59,7 @@
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <span class="badge {{ $order->status_color }}">{{ $order->status_label }}</span>
-                                    <span class="text-sm font-semibold text-slate-700">S/ {{ number_format($order->total, 2) }}</span>
+                                    <span class="text-sm font-semibold text-slate-700">{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($order->total, 2) }}</span>
                                 </div>
                             </a>
                         @endforeach
@@ -72,13 +72,13 @@
                     <h2 class="text-sm font-semibold text-slate-900">Datos personales</h2>
                     <p class="mt-3 text-sm text-slate-600">{{ $user->name }}</p>
                     <p class="text-sm text-slate-500">{{ $user->email }}</p>
-                    <p class="text-sm text-slate-500">{{ $user->phone ?? 'Sin teléfono registrado' }}</p>
-                    <a href="{{ route('account.profile') }}" class="mt-4 inline-block text-xs font-semibold text-rose-600 hover:text-rose-700">Editar perfil →</a>
+                    <p class="text-sm text-slate-500">{{ $user->phone ?? 'Sin telÃ©fono registrado' }}</p>
+                    <a href="{{ route('account.profile') }}" class="mt-4 inline-block text-xs font-semibold text-brand hover:text-brand-dark">Editar perfil â†’</a>
                 </div>
                 <div class="card p-6">
                     <h2 class="text-sm font-semibold text-slate-900">Direcciones</h2>
-                    <p class="mt-2 text-xs text-slate-500">Administra tus direcciones de envío para comprar más rápido.</p>
-                    <a href="{{ route('account.addresses.index') }}" class="mt-4 inline-block text-xs font-semibold text-rose-600 hover:text-rose-700">Gestionar direcciones →</a>
+                    <p class="mt-2 text-xs text-slate-500">Administra tus direcciones de envÃ­o para comprar mÃ¡s rÃ¡pido.</p>
+                    <a href="{{ route('account.addresses.index') }}" class="mt-4 inline-block text-xs font-semibold text-brand hover:text-brand-dark">Gestionar direcciones â†’</a>
                 </div>
             </div>
         </div>

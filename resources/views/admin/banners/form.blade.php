@@ -6,7 +6,7 @@
 
 @section('content')
     @if ($errors->any())
-        <div class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div class="mb-5 rounded-2xl border border-[color-mix(in_srgb,var(--brand)_25%,white)] bg-brand-soft px-4 py-3 text-sm text-brand-dark">
             <ul class="list-inside list-disc space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -56,7 +56,7 @@
                         <input name="sort_order" type="number" min="0" value="{{ old('sort_order', $banner->sort_order ?? 0) }}" class="input-base">
                     </div>
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-                        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $banner->exists ? $banner->is_active : true)) class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $banner->exists ? $banner->is_active : true)) class="rounded border-slate-300 text-brand focus:ring-[var(--brand)]">
                         Banner activo
                     </label>
                 </div>

@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', 'Checkout · '.$siteSettings['site_name'])
+@section('title', 'Checkout Â· '.$siteSettings['site_name'])
 
 @section('content')
     <div class="container-store py-10">
@@ -16,7 +16,7 @@
         <p class="mt-1 text-sm text-slate-500">Completa tus datos y confirma el pedido. El pago es simulado.</p>
 
         @if ($errors->any())
-            <div class="mt-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            <div class="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 <ul class="list-inside list-disc space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -31,7 +31,7 @@
             <div class="space-y-6">
                 @if ($user->addresses->isNotEmpty())
                     <div class="card p-5">
-                        <p class="text-sm font-semibold text-slate-900">Usar una dirección guardada</p>
+                        <p class="text-sm font-semibold text-slate-900">Usar una direcciÃ³n guardada</p>
                         <div class="mt-3 flex flex-wrap gap-2">
                             @foreach ($user->addresses as $address)
                                 <button type="button"
@@ -42,7 +42,7 @@
                                             document.getElementById('shipping_city').value = @js($address->city);
                                             document.getElementById('shipping_reference').value = @js($address->reference ?? '');
                                         "
-                                        class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs text-slate-600 transition hover:border-rose-300 hover:bg-rose-50">
+                                        class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs text-slate-600 transition hover:border-[var(--brand)] hover:bg-brand-soft">
                                     <span class="block font-semibold text-slate-800">{{ $address->label }}</span>
                                     {{ $address->address }}, {{ $address->city }}
                                 </button>
@@ -60,12 +60,12 @@
                                    value="{{ old('customer_name', $defaultAddress?->recipient ?? $user->name) }}" class="input-base">
                         </div>
                         <div>
-                            <label for="customer_email" class="label">Correo electrónico</label>
+                            <label for="customer_email" class="label">Correo electrÃ³nico</label>
                             <input id="customer_email" name="customer_email" type="email" required
                                    value="{{ old('customer_email', $user->email) }}" class="input-base">
                         </div>
                         <div>
-                            <label for="customer_phone" class="label">Teléfono</label>
+                            <label for="customer_phone" class="label">TelÃ©fono</label>
                             <input id="customer_phone" name="customer_phone" type="text" required
                                    value="{{ old('customer_phone', $defaultAddress?->phone ?? $user->phone) }}" class="input-base">
                         </div>
@@ -73,12 +73,12 @@
                 </div>
 
                 <div class="card p-6">
-                    <h2 class="text-lg font-semibold text-slate-900">Dirección de envío</h2>
+                    <h2 class="text-lg font-semibold text-slate-900">DirecciÃ³n de envÃ­o</h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div class="sm:col-span-2">
-                            <label for="shipping_address" class="label">Dirección</label>
+                            <label for="shipping_address" class="label">DirecciÃ³n</label>
                             <input id="shipping_address" name="shipping_address" type="text" required
-                                   value="{{ old('shipping_address', $defaultAddress?->address) }}" class="input-base" placeholder="Av. / Calle, número, dpto.">
+                                   value="{{ old('shipping_address', $defaultAddress?->address) }}" class="input-base" placeholder="Av. / Calle, nÃºmero, dpto.">
                         </div>
                         <div>
                             <label for="shipping_city" class="label">Ciudad / Distrito</label>
@@ -95,20 +95,20 @@
                             <textarea id="notes" name="notes" rows="3" class="input-base">{{ old('notes') }}</textarea>
                         </div>
                         <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600 sm:col-span-2">
-                            <input type="checkbox" name="save_address" value="1" @checked(old('save_address')) class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
-                            Guardar esta dirección en mi cuenta
+                            <input type="checkbox" name="save_address" value="1" @checked(old('save_address')) class="rounded border-slate-300 text-brand focus:ring-[var(--brand)]">
+                            Guardar esta direcciÃ³n en mi cuenta
                         </label>
                     </div>
                 </div>
 
                 <div class="card p-6">
-                    <h2 class="text-lg font-semibold text-slate-900">Método de pago</h2>
-                    <div class="mt-4 flex items-start gap-3 rounded-2xl border-2 border-rose-200 bg-rose-50/60 p-4">
-                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-lg shadow-sm">💳</span>
+                    <h2 class="text-lg font-semibold text-slate-900">MÃ©todo de pago</h2>
+                    <div class="mt-4 flex items-start gap-3 rounded-2xl border-2 border-[color-mix(in_srgb,var(--brand)_25%,white)] bg-[color-mix(in_srgb,var(--brand-soft)_60%,transparent)] p-4">
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-lg shadow-sm">ðŸ’³</span>
                         <div>
                             <p class="text-sm font-semibold text-slate-900">Pago simulado (demo)</p>
                             <p class="mt-1 text-xs leading-relaxed text-slate-500">
-                                Este entorno no procesa cobros reales. Al confirmar el pedido podrás marcarlo como pagado de forma simulada.
+                                Este entorno no procesa cobros reales. Al confirmar el pedido podrÃ¡s marcarlo como pagado de forma simulada.
                             </p>
                         </div>
                     </div>
@@ -126,14 +126,14 @@
                                     @if ($item->product->image_url)
                                         <img src="{{ $item->product->image_url }}" alt="{{ $item->product->name }}" class="h-full w-full object-cover">
                                     @else
-                                        <div class="grid h-full place-items-center bg-gradient-to-br from-rose-100 to-rose-300 text-lg text-white">{{ mb_substr($item->product->name, 0, 1) }}</div>
+                                        <div class="grid h-full place-items-center bg-gradient-to-br from-[var(--brand-soft)] to-[color-mix(in_srgb,var(--brand)_45%,white)] text-lg text-white">{{ mb_substr($item->product->name, 0, 1) }}</div>
                                     @endif
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <p class="line-clamp-1 text-xs font-medium text-slate-800">{{ $item->product->name }}</p>
                                     <p class="text-[11px] text-slate-400">x{{ $item->quantity }}</p>
                                 </div>
-                                <p class="text-xs font-semibold text-slate-700">S/ {{ number_format($item->line_total, 2) }}</p>
+                                <p class="text-xs font-semibold text-slate-700">{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($item->line_total, 2) }}</p>
                             </div>
                         @endforeach
                     </div>
@@ -141,21 +141,21 @@
                     <dl class="mt-5 space-y-2 border-t border-slate-100 pt-4 text-sm">
                         <div class="flex justify-between text-slate-600">
                             <dt>Subtotal</dt>
-                            <dd>S/ {{ number_format($cart->subtotal, 2) }}</dd>
+                            <dd>{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($cart->subtotal, 2) }}</dd>
                         </div>
                         <div class="flex justify-between text-slate-600">
-                            <dt>Envío</dt>
+                            <dt>EnvÃ­o</dt>
                             <dd>{{ $shippingCost == 0 ? 'Gratis' : 'S/ '.number_format($shippingCost, 2) }}</dd>
                         </div>
                         <div class="flex justify-between border-t border-slate-100 pt-3 text-base font-semibold text-slate-900">
                             <dt>Total</dt>
-                            <dd>S/ {{ number_format($cart->subtotal + $shippingCost, 2) }}</dd>
+                            <dd>{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($cart->subtotal + $shippingCost, 2) }}</dd>
                         </div>
                     </dl>
 
                     <button type="submit" class="btn-primary mt-6 w-full">Confirmar pedido</button>
                     <p class="mt-3 text-center text-[11px] leading-relaxed text-slate-400">
-                        Al confirmar aceptas nuestras políticas de compra. No se realizará ningún cobro real.
+                        Al confirmar aceptas nuestras polÃ­ticas de compra. No se realizarÃ¡ ningÃºn cobro real.
                     </p>
                 </div>
             </aside>

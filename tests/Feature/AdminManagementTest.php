@@ -44,8 +44,8 @@ class AdminManagementTest extends TestCase
             'is_active' => 1,
             'is_featured' => 1,
             'short_description' => 'Una crema para probar',
-            'image' => UploadedFile::fake()->image('crema.jpg'),
-            'gallery' => [UploadedFile::fake()->image('crema-2.jpg')],
+            'image' => UploadedFile::fake()->create('crema.jpg', 20, 'image/jpeg'),
+            'gallery' => [UploadedFile::fake()->create('crema-2.jpg', 20, 'image/jpeg')],
         ])->assertRedirect(route('admin.products.index'));
 
         $product = Product::where('slug', 'crema-de-prueba')->firstOrFail();
@@ -94,7 +94,7 @@ class AdminManagementTest extends TestCase
             'subtitle' => 'Hasta 40% de descuento',
             'sort_order' => 1,
             'is_active' => 1,
-            'image' => UploadedFile::fake()->image('banner.jpg'),
+            'image' => UploadedFile::fake()->create('banner.jpg', 20, 'image/jpeg'),
         ])->assertRedirect(route('admin.banners.index'));
 
         $banner = Banner::where('title', 'Promo de verano')->firstOrFail();
@@ -105,11 +105,22 @@ class AdminManagementTest extends TestCase
     {
         $this->actingAs($this->admin)->post(route('admin.appearance.update'), [
             'site_name' => 'Chinita Store Test',
+            'site_tagline' => 'Belleza de prueba',
             'theme_primary' => '#123456',
+            'theme_primary_dark' => '#0f2233',
+            'theme_secondary' => '#eef2ff',
+            'theme_accent' => '#b08968',
+            'theme_heading_font' => 'Playfair Display',
+            'theme_body_font' => 'Inter',
             'hero_title' => 'Nueva coleccion de belleza',
+            'hero_cta_text' => 'Comprar',
+            'hero_cta_link' => '/productos',
+            'announcement_text' => 'Envio gratis',
             'announcement_active' => 1,
             'home_show_featured' => 1,
-            'hero_image' => UploadedFile::fake()->image('hero.jpg'),
+            'home_show_categories' => 0,
+            'home_show_new' => 1,
+            'hero_image' => UploadedFile::fake()->create('hero.jpg', 20, 'image/jpeg'),
         ])->assertRedirect(route('admin.appearance.index'));
 
         $settings = Setting::allAsArray();
@@ -150,8 +161,8 @@ class AdminManagementTest extends TestCase
     {
         $this->actingAs($this->admin)->post(route('admin.media.store'), [
             'files' => [
-                UploadedFile::fake()->image('foto-1.jpg'),
-                UploadedFile::fake()->image('foto-2.jpg'),
+                UploadedFile::fake()->create('foto-1.jpg', 20, 'image/jpeg'),
+                UploadedFile::fake()->create('foto-2.jpg', 20, 'image/jpeg'),
             ],
         ])->assertRedirect();
 

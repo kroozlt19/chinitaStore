@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', 'Mis pedidos · '.$siteSettings['site_name'])
+@section('title', 'Mis pedidos Â· '.$siteSettings['site_name'])
 
 @section('content')
     <div class="container-store py-10">
@@ -16,9 +16,9 @@
 
         @if ($orders->isEmpty())
             <div class="card mt-8 grid place-items-center px-6 py-20 text-center">
-                <p class="text-5xl">📦</p>
-                <p class="mt-4 text-lg font-semibold text-slate-900">Aún no tienes pedidos</p>
-                <p class="mt-1 text-sm text-slate-500">Cuando realices tu primera compra aparecerá aquí.</p>
+                <p class="text-5xl">ðŸ“¦</p>
+                <p class="mt-4 text-lg font-semibold text-slate-900">AÃºn no tienes pedidos</p>
+                <p class="mt-1 text-sm text-slate-500">Cuando realices tu primera compra aparecerÃ¡ aquÃ­.</p>
                 <a href="{{ route('products.index') }}" class="btn-primary mt-6">Explorar productos</a>
             </div>
         @else
@@ -32,11 +32,11 @@
                                     <span class="badge {{ $order->status_color }}">{{ $order->status_label }}</span>
                                 </div>
                                 <p class="mt-1 text-xs text-slate-400">
-                                    {{ $order->created_at->translatedFormat('d \d\e F \d\e Y') }} · {{ $order->items_count }} {{ $order->items_count === 1 ? 'producto' : 'productos' }}
+                                    {{ $order->created_at->translatedFormat('d \d\e F \d\e Y') }} Â· {{ $order->items_count }} {{ $order->items_count === 1 ? 'producto' : 'productos' }}
                                 </p>
                             </div>
                             <div class="flex items-center gap-4">
-                                <p class="text-lg font-semibold text-slate-900">S/ {{ number_format($order->total, 2) }}</p>
+                                <p class="text-lg font-semibold text-slate-900">{{ $siteSettings['currency'] ?? 'S/' }} {{ number_format($order->total, 2) }}</p>
                                 <a href="{{ route('account.orders.show', $order) }}" class="btn-outline !py-2 text-xs">Ver detalle</a>
                             </div>
                         </div>

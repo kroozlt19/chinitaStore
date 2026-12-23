@@ -6,7 +6,7 @@
 
 @section('content')
     @if ($errors->any())
-        <div class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div class="mb-5 rounded-2xl border border-[color-mix(in_srgb,var(--brand)_25%,white)] bg-brand-soft px-4 py-3 text-sm text-brand-dark">
             <ul class="list-inside list-disc space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -62,11 +62,11 @@
                         'theme_secondary' => 'Color secundario',
                         'theme_accent' => 'Color de acento',
                     ] as $key => $label)
-                        <div>
+                        <div x-data="{ color: '{{ old($key, $settings[$key]) }}' }">
                             <label class="label">{{ $label }}</label>
                             <div class="flex items-center gap-2">
-                                <input type="color" name="{{ $key }}" value="{{ old($key, $settings[$key]) }}" class="h-10 w-12 cursor-pointer rounded-lg border border-slate-300">
-                                <input value="{{ old($key, $settings[$key]) }}" class="input-base" readonly>
+                                <input type="color" x-model="color" class="h-10 w-12 cursor-pointer rounded-lg border border-slate-300 bg-white p-1">
+                                <input type="text" name="{{ $key }}" x-model="color" class="input-base font-mono uppercase" maxlength="7" placeholder="#c2185b">
                             </div>
                         </div>
                     @endforeach
@@ -135,7 +135,7 @@
                         <input name="announcement_text" value="{{ old('announcement_text', $settings['announcement_text']) }}" class="input-base">
                     </div>
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-                        <input type="checkbox" name="announcement_active" value="1" @checked($settings['announcement_active'] === '1') class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                        <input type="checkbox" name="announcement_active" value="1" @checked($settings['announcement_active'] === '1') class="rounded border-slate-300 text-brand focus:ring-[var(--brand)]">
                         Mostrar anuncio en la tienda
                     </label>
                 </div>
@@ -143,15 +143,15 @@
                 <h3 class="mt-6 text-sm font-semibold text-slate-800">Secciones de la home</h3>
                 <div class="mt-3 space-y-3">
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-                        <input type="checkbox" name="home_show_featured" value="1" @checked($settings['home_show_featured'] === '1') class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                        <input type="checkbox" name="home_show_featured" value="1" @checked($settings['home_show_featured'] === '1') class="rounded border-slate-300 text-brand focus:ring-[var(--brand)]">
                         Mostrar productos destacados
                     </label>
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-                        <input type="checkbox" name="home_show_categories" value="1" @checked($settings['home_show_categories'] === '1') class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                        <input type="checkbox" name="home_show_categories" value="1" @checked($settings['home_show_categories'] === '1') class="rounded border-slate-300 text-brand focus:ring-[var(--brand)]">
                         Mostrar categorías
                     </label>
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-                        <input type="checkbox" name="home_show_new" value="1" @checked($settings['home_show_new'] === '1') class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                        <input type="checkbox" name="home_show_new" value="1" @checked($settings['home_show_new'] === '1') class="rounded border-slate-300 text-brand focus:ring-[var(--brand)]">
                         Mostrar novedades
                     </label>
                 </div>

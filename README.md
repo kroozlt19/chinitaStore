@@ -92,6 +92,7 @@ Los pagos son **simulados**: no se integra ninguna pasarela real.
 
 ## Notas de desarrollo
 
-- El proyecto de desarrollo usa una instancia MySQL aislada en el puerto `3307` con base `db_chinitaStore`. Ajusta `.env` si usas otro servidor.
+- Por defecto el proyecto apunta a MySQL en 127.0.0.1:3306 con la base db_chinitaStore (ajusta .env si usas otro puerto/servidor).
+- Opcional (solo si no usas XAMPP 3306): scripts/start-dev-db.ps1 levanta una MySQL aislada en 3307.
 - Las imágenes demo se generan como SVG durante el seeding y se guardan en `storage/app/public`.
 - `storage/app/public` y `public/build` no se versionan; se regeneran con `php artisan migrate --seed`, `php artisan storage:link` y `npm run build`.

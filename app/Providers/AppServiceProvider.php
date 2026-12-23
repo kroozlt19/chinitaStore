@@ -17,13 +17,17 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        try {
-            $settings = Setting::allAsArray();
-        } catch (\Throwable $e) {
-            $settings = Setting::defaults();
-        }
+        View::composer('*', function ($view) {
+            if (! array_key_exists('siteSettings', $view->getData())) {
+                try {
+                    $settings = Setting::allAsArray();
+                } catch (\Throwable $e) {
+                    $settings = Setting::defaults();
+                }
 
-        View::share('siteSettings', $settings);
+                $view->with('siteSettings', $settings);
+            }
+        });
 
         View::composer('layouts.store', function ($view) {
             try {

@@ -36,14 +36,14 @@
                         <p class="label">Categorías</p>
                         <div class="space-y-2">
                             <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-                                <input type="radio" name="categoria" value="" onchange="this.form.submit()" @checked(! request('categoria')) class="border-slate-300 text-rose-600 focus:ring-rose-500">
+                                <input type="radio" name="categoria" value="" onchange="this.form.submit()" @checked(! request('categoria')) class="border-slate-300 text-brand focus:ring-[var(--brand)]">
                                 Todas
                             </label>
                             @foreach ($categories as $category)
                                 <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
                                     <input type="radio" name="categoria" value="{{ $category->slug }}" onchange="this.form.submit()"
                                            @checked(request('categoria') === $category->slug)
-                                           class="border-slate-300 text-rose-600 focus:ring-rose-500">
+                                           class="border-slate-300 text-brand focus:ring-[var(--brand)]">
                                     {{ $category->name }}
                                 </label>
                             @endforeach
